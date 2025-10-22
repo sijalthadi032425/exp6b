@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GST Calculator</title>
+    <!-- Internal CSS -->
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: #f0f2f5;
+            margin: 0;
+        }
+
+        .calculator-container {
+            background-color: #e0f2f7; /* Light blue background as in image */
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            width: 350px;
+        }
+
+        h1 {
+            color: #007bff; /* Blue heading */
+            margin-bottom: 25px;
+        }
+
+        .input-group, .output-group {
+            margin-bottom: 20px;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .input-group input[type="number"],
+        .input-group select {
+            width: calc(100% - 20px);
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+
+        .output-group p {
+            font-size: 18px;
+            margin: 10px 0;
+            color: #555;
+        }
+
+        .output-group span {
+            font-weight: bold;
+            color: #007bff;
+        }
+
+        button {
+            background-color: #007bff;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+    </style>
+    <!-- Link to jQuery library from CDN -->
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+</head>
+<body>
+    <div class="calculator-container">
+        <h1>GST Calculator</h1>
+        <div class="input-group">
+            <label for="amount">Amount:</label>
+            <input type="number" id="amount" value="20000">
+        </div>
+        <div class="input-group">
+            <label for="gst-rate">GST (%):</label>
+            <select id="gst-rate">
+                <option value="3" selected>3%</option>
+                <option value="5">5%</option>
+                <option value="12">12%</option>
+                <option value="18">18%</option>
+                <option value="28">28%</option>
+            </select>
+        </div>
+        <div class="output-group">
+            <p>Actual Amount: <span id="actual-amount">20000.00</span></p>
+            <p>GST: <span id="gst-amount">600.00</span></p>
+            <p>Total: <span id="total-amount">20600.00</span></p>
+        </div>
+        <button id="reset-button">Reset</button>
+    </div>
+
+    <!-- Embedded JavaScript -->
+    <script>
+        $(document).ready(function() {
+            function calculateGST() {
+                const amount = parseFloat($('#amount').val());
+                const gstRate = parseFloat($('#gst-rate').val());
+
+                if (isNaN(amount) || amount < 0) {
+                    $('#actual-amount').text('0.00');
+                    $('#gst-amount').text('0.00');
+                    $('#total-amount').text('0.00');
+                    return;
+                }
+
+                const actualAmount = amount;
+                const gstAmount = (actualAmount * gstRate) / 100;
+                const totalAmount = actualAmount + gstAmount;
+
+                $('#actual-amount').text(actualAmount.toFixed(2));
+                $('#gst-amount').text(gstAmount.toFixed(2));
+                $('#total-amount').text(totalAmount.toFixed(2));
+            }
+
+            // Initial calculation when page loads
+            calculateGST();
+
+            // Event listeners for changes
+            $('#amount').on('keyup change', calculateGST);
+            $('#gst-rate').on('change', calculateGST);
+
+            // Reset button functionality
+            $('#reset-button').on('click', function() {
+                $('#amount').val('20000'); // Reset to initial value from image
+                $('#gst-rate').val('3');  // Reset to initial value from image
+                calculateGST();
+            });
+        });
+    </script>
+</body>
+</html>
